@@ -37,6 +37,9 @@ jobs:
       - name: Code coverage
         run: composer run-script test:coverage
 
+      - name: Mutation testing
+        run: composer run-script test:mutate
+
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v4.0.1
         with:

@@ -21,6 +21,8 @@ use Brain\Monkey\Functions;
 use Mockery;
 use ReflectionProperty;
 
+mutates(DependenciesGenerator::class, DependsCommand::class);
+
 beforeEach(function () {
     Monkey\setUp();
 });

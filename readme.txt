@@ -3,7 +3,7 @@ Contributors:      matapatos
 Tags:              rest, api, dependencies, speed
 License:           MIT
 License URI:       https://opensource.org/license/MIT
-Requires PHP:      8.1
+Requires PHP:      8.3
 Requires at least: 6.0
 Tested up to:      6.8
 Stable tag:        2.0.2
@@ -23,7 +23,7 @@ FastEndpoints Depends allows you to treat plugins as dependencies to speed up yo
 
 To run FastEndpoints Depends, it's necessary that you use:
 
-* PHP version 8.1 or greater.
+* PHP version 8.3 or greater.
 * WordPress version 6.x
 * Install this plugin as a must-use plugin
 

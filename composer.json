@@ -1,68 +1,85 @@
 {
-  "name": "attributes-php/fastendpoints-depends",
-  "type": "wordpress-muplugin",
-  "description": "Treats WordPress plugins as dependencies to speed up your REST API's",
-  "authors": [
-    {
-      "name": "André Gil",
-      "homepage": "https://github.com/matapatos"
-    }
-  ],
-  "keywords": [
-    "wordpress",
-    "rest-api",
-    "plugin",
-    "dependencies"
-  ],
-  "license": "MIT",
-  "require": {
-    "php": "^8.1",
-    "attributes-php/wp-fastendpoints-contracts": "^2.0 | ^3.0"
-  },
-  "autoload": {
-    "psr-4": {
-      "Attributes\\Wp\\FastEndpoints\\Depends\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Attributes\\Wp\\FastEndpoints\\Depends\\Tests\\": "tests/"
+    "name": "attributes-php/fastendpoints-depends",
+    "type": "wordpress-muplugin",
+    "description": "Treats WordPress plugins as dependencies to speed up your REST API's",
+    "authors": [
+        {
+            "name": "André Gil",
+            "homepage": "https://github.com/matapatos"
+        }
+    ],
+    "keywords": [
+        "wordpress",
+        "rest-api",
+        "plugin",
+        "dependencies"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "attributes-php/wp-fastendpoints-contracts": "^2.0 | ^3.0"
     },
-    "files": [
-      "tests/constants.php"
-    ]
-  },
-  "require-dev": {
-    "mockery/mockery": "^1.6",
-    "brain/monkey": "2.*",
-    "pestphp/pest": "^1.23",
-    "pestphp/pest-plugin-parallel": "^1.2",
-    "yoast/phpunit-polyfills": "^1.0",
-    "carthage-software/mago": "^1.0",
-    "attributes-php/wp-fastendpoints": "^4.0"
-  },
-  "scripts": {
-    "lint": "./vendor/bin/mago format",
-    "plugin": "composer install --no-dev --optimize-autoloader && composer archive --file 'fastendpoints-depends' --format zip",
-    "test:lint": "./vendor/bin/mago format --check",
-    "test:coverage": "./vendor/bin/pest --coverage --parallel",
-    "test:unit": "./vendor/bin/pest --colors=always --exclude-group=integration --exclude-group=final --parallel",
-    "test:integration": "npm run test:integration",
-    "test": [
-      "@test:lint",
-      "@test:unit",
-      "@test:integration"
-    ]
-  },
-  "prefer-stable": true,
-  "config": {
-    "allow-plugins": {
-      "pestphp/pest-plugin": true,
-      "composer/installers": true
+    "autoload": {
+        "psr-4": {
+            "Attributes\\Wp\\FastEndpoints\\Depends\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Attributes\\Wp\\FastEndpoints\\Depends\\Tests\\": "tests/"
+        },
+        "files": [
+            "tests/constants.php"
+        ]
+    },
+    "require-dev": {
+        "mockery/mockery": "^1.6",
+        "brain/monkey": "2.*",
+        "pestphp/pest": "^4.0",
+        "yoast/phpunit-polyfills": "^4.0",
+        "carthage-software/mago": "^1.0",
+        "attributes-php/wp-fastendpoints": "^4.0"
+    },
+    "scripts": {
+        "lint": "./vendor/bin/mago format",
+        "plugin": "composer install --no-dev --optimize-autoloader && composer archive --file 'fastendpoints-depends' --format zip",
+        "test:lint": "./vendor/bin/mago format --check",
+        "test:coverage": "./vendor/bin/pest --coverage --coverage-clover=tests/coverage/clover.xml --coverage-html=tests/coverage/html --parallel",
+        "test:mutate": "./vendor/bin/pest --mutate --parallel",
+        "test:unit": "./vendor/bin/pest --colors=always --exclude-group=integration --exclude-group=final --parallel",
+        "test:integration": "npm run test:integration",
+        "test": [
+            "@test:lint",
+            "@test:unit",
+            "@test:integration"
+        ]
+    },
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "composer/installers": true
+        }
+    },
+    "archive": {
+        "name": "fastendpoints-depends",
+        "exclude": [
+            "LICENSE",
+            "config.php",
+            "tests/",
+            "wp/",
+            "wp-content/",
+            "docs/",
+            "fastendpoints-depends/",
+            "*.xml",
+            "*.zip",
+            "*.md",
+            "*.tar",
+            "mago.toml",
+            "package.json",
+            "package-lock.json",
+            "node_modules",
+            ".*"
+        ]
     }
-  },
-  "archive": {
-    "name": "fastendpoints-depends",
-    "exclude": ["LICENSE", "config.php", "tests/", "wp/", "wp-content/", "docs/", "fastendpoints-depends/", "*.xml", "*.zip", "*.md", "*.tar", "mago.toml", "package.json", "package-lock.json", "node_modules", ".*"]
-  }
 }
