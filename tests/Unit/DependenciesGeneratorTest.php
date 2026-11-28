@@ -111,7 +111,13 @@ test('Retrieve plugins full path from slug', function (bool $isRunningCli) {
         ->shouldReceive('isRunningCli')
         ->andReturn($isRunningCli)
         ->getMock();
-    $fullPathDependencies = Helpers::invokeNonPublicClassMethod($generator, 'getDependenciesPluginFullPath', $dependencies, 'GET', '/test');
+    $fullPathDependencies = Helpers::invokeNonPublicClassMethod(
+        $generator,
+        'getDependenciesPluginFullPath',
+        $dependencies,
+        'GET',
+        '/test',
+    );
     expect($fullPathDependencies)
         ->toBe([
             '/wp/plugins/buddypress/plugin.php',
@@ -123,7 +129,11 @@ test('Retrieve plugins full path from slug', function (bool $isRunningCli) {
 
 test('Update dependencies option', function () {
     $dependencies = [
-        'GET' => ['/buddypress' => ['/wp/plugins/buddypress/plugin.php'], '/seo' => ['/wp/plugins/seo/plugin.php'], '/empty' => []],
+        'GET' => [
+            '/buddypress' => ['/wp/plugins/buddypress/plugin.php'],
+            '/seo' => ['/wp/plugins/seo/plugin.php'],
+            '/empty' => [],
+        ],
         'POST' => ['/my-plugin' => ['/wp/plugins/buddypress/plugin.php', '/wp/plugins/my-plugin/plugin.php']],
     ];
 

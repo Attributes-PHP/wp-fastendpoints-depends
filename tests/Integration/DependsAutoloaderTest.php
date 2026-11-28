@@ -14,11 +14,6 @@ namespace Attributes\Wp\FastEndpoints\Depends\Tests\Integration;
 
 use Attributes\Wp\FastEndpoints\Depends\DependsAutoloader;
 use Attributes\Wp\FastEndpoints\Depends\Tests\Helpers\Helpers;
-use Yoast\WPTestUtils\WPIntegration\TestCase;
-
-if (! Helpers::isIntegrationTest()) {
-    return;
-}
 
 /*
  * We need to provide the base test class to every integration test.
@@ -42,7 +37,11 @@ afterEach(function () {
 });
 
 test('Retrieves correct route dependencies', function () {
-    update_option('active_plugins', ['buddypress/buddypress.php', 'my-plugin/my-plugin.php', 'another-plugin/my-plugin.php']);
+    update_option('active_plugins', [
+        'buddypress/buddypress.php',
+        'my-plugin/my-plugin.php',
+        'another-plugin/my-plugin.php',
+    ]);
     $_SERVER['REQUEST_URI'] = '/wp-json/my-plugin/v1/user';
     $_SERVER['REQUEST_METHOD'] = 'GET';
     expect(get_option('active_plugins'))

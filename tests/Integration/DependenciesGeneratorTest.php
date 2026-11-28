@@ -14,11 +14,6 @@ namespace Attributes\Wp\FastEndpoints\Depends\Tests\Integration;
 
 use Attributes\Wp\FastEndpoints\Depends\DependenciesGenerator;
 use Attributes\Wp\FastEndpoints\Depends\Tests\Helpers\Helpers;
-use Yoast\WPTestUtils\WPIntegration\TestCase;
-
-if (! Helpers::isIntegrationTest()) {
-    return;
-}
 
 /*
  * We need to provide the base test class to every integration test.

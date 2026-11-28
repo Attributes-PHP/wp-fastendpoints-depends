@@ -5,7 +5,7 @@ namespace Attributes\Wp\FastEndpoints\Depends;
 use WP_Rewrite;
 
 if (! defined('ABSPATH')) {
-    exit;
+    exit();
 }
 
 /**

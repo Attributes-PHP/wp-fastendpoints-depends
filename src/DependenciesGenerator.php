@@ -5,7 +5,7 @@ namespace Attributes\Wp\FastEndpoints\Depends;
 use WP_CLI;
 
 if (! defined('ABSPATH')) {
-    exit;
+    exit();
 }
 
 /**
@@ -152,7 +152,9 @@ class DependenciesGenerator
             if (! is_array($routeDependencies)) {
                 if ($this->isRunningCli()) {
                     $varType = gettype($routeDependencies);
-                    WP_CLI::warning("[{$httpMethod}] {$route} Invalid dependencies. Expecting either null or an array but {$varType} given");
+                    WP_CLI::warning(
+                        "[{$httpMethod}] {$route} Invalid dependencies. Expecting either null or an array but {$varType} given",
+                    );
                 }
 
                 continue;
@@ -187,8 +189,7 @@ class DependenciesGenerator
     protected function getProgressBar(string $message, int $numItems)
     {
         if (! $this->isRunningCli()) {
-            return new class
-            {
+            return new class {
                 public function tick(): void {}
 
                 public function finish(): void {}
