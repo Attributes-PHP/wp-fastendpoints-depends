@@ -19,6 +19,8 @@ use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use Mockery;
 
+mutates(DependsAutoloader::class);
+
 beforeEach(function () {
     Monkey\setUp();
     $autoloader = new DependsAutoloader;

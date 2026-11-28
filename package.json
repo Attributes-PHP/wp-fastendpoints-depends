@@ -3,7 +3,7 @@
     "private": true,
     "scripts": {
         "wp-env-test": "wp-env --config .wp-env.test.json",
-        "test:integration": "npm run wp-env-test -- start && npm run wp-env-test -- run --env-cwd='wp-content/mu-plugins/fastendpoints-depends' wordpress vendor/bin/pest tests/Integration --colors=always --group=integration"
+        "test:integration": "npm run wp-env-test -- start && npm run wp-env-test -- run --env-cwd='wp-content/mu-plugins/fastendpoints-depends' wordpress php -d error_reporting=24575 vendor/bin/pest tests/Integration --colors=always --group=integration"
     },
     "devDependencies": {
         "@wordpress/env": "^12.2.0"

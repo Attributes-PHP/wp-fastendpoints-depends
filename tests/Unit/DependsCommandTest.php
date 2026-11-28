@@ -18,6 +18,8 @@ use Brain\Monkey;
 use Brain\Monkey\Functions;
 use Mockery;
 
+mutates(DependsCommand::class);
+
 beforeEach(function () {
     Monkey\setUp();
 });

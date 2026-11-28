@@ -21,7 +21,7 @@
 
 ## Requirements
 
-- PHP 8.1+
+- PHP 8.3+
 - WordPress 6.x
 - Install as a [must-use plugin](https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/)
 
