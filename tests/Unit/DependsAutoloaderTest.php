@@ -179,6 +179,27 @@ test('Discards unnecessary plugins', function (array $activePlugins) {
     [['myspanishnow', 'my-plugin', 'hello-world']],
 ])->group('autoloader', 'discardUnnecessaryPlugins');
 
+test('Discards plugins for route without leading slash', function () {
+    Functions\expect('rest_get_url_prefix')->andReturn('wp-json');
+
+    $autoloader = Mockery::mock(DependsAutoloader::class)
+        ->makePartial()
+        ->shouldAllowMockingProtectedMethods();
+    $autoloader
+        ->shouldReceive('getFastEndpointDependencies')
+        ->once()
+        ->andReturn([
+            'example/v2/sample/10' => ['my-plugin'],
+        ]);
+    $autoloader
+        ->shouldReceive('getCurrentRequestUrlPath')
+        ->once()
+        ->andReturn('/wp-json/example/v2/sample/10');
+
+    expect($autoloader->discardUnnecessaryPlugins(['my-plugin', 'hello']))
+        ->toEqual(['my-plugin']);
+})->group('autoloader', 'discardUnnecessaryPlugins');
+
 test('Discards all plugins', function () {
     Functions\expect('rest_get_url_prefix')->andReturn('wp-json');
 
@@ -355,6 +376,16 @@ test('Retrieves correct URL path', function (?string $path) {
     expect(Helpers::invokeNonPublicClassMethod($autoloader, 'getCurrentRequestUrlPath'))
         ->toBe($path);
 })->with(['/my-path', null])->group('autoloader', 'getCurrentRequestUrlPath');
+
+test('Retrieves URL path when wp_rewrite is already initialized', function () {
+    Functions\when('add_query_arg')->justReturn(['path' => '/my-path']);
+    Functions\when('wp_parse_url')->returnArg();
+    $GLOBALS['wp_rewrite'] = new \stdClass;
+    $autoloader = new DependsAutoloader;
+    $path = Helpers::invokeNonPublicClassMethod($autoloader, 'getCurrentRequestUrlPath');
+    unset($GLOBALS['wp_rewrite']);
+    expect($path)->toBe('/my-path');
+})->group('autoloader', 'getCurrentRequestUrlPath');
 
 // Unregister
 
