@@ -36,6 +36,7 @@
     "mockery/mockery": "^1.6",
     "brain/monkey": "2.*",
     "pestphp/pest": "^1.23",
+    "pestphp/pest-plugin-parallel": "^1.2",
     "yoast/phpunit-polyfills": "^1.0",
     "carthage-software/mago": "^1.0",
     "attributes-php/wp-fastendpoints": "^4.0"
@@ -44,8 +45,8 @@
     "lint": "./vendor/bin/mago format",
     "plugin": "composer install --no-dev --optimize-autoloader && composer archive --file 'fastendpoints-depends' --format zip",
     "test:lint": "./vendor/bin/mago format --check",
-    "test:coverage": "./vendor/bin/pest --coverage",
-    "test:unit": "./vendor/bin/pest --colors=always --exclude-group=integration --exclude-group=final",
+    "test:coverage": "./vendor/bin/pest --coverage --parallel",
+    "test:unit": "./vendor/bin/pest --colors=always --exclude-group=integration --exclude-group=final --parallel",
     "test:integration": "npm run test:integration",
     "test": [
       "@test:lint",

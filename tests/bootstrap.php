@@ -31,6 +31,19 @@ if (getenv('WP_TESTS_DIR') !== false && file_exists(getenv('WP_TESTS_DIR').'/inc
 
     require_once getenv('WP_TESTS_DIR').'/includes/bootstrap.php';
 
+    /*
+     * WP 6.9+ defers _wp_cron() to the shutdown hook, which reads
+     * $_SERVER['REQUEST_URI']. CLI requests don't have it, so default it
+     * to keep the warning from being raised as an error on shutdown.
+     */
+    add_action(
+        'shutdown',
+        function () {
+            $_SERVER['REQUEST_URI'] = $_SERVER['REQUEST_URI'] ?? '/';
+        },
+        -PHP_INT_MAX,
+    );
+
     return;
 }
 
