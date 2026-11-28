@@ -66,14 +66,6 @@ class Helpers
     }
 
     /**
-     * Checks if weather we want to run integration tests or not
-     */
-    public static function isIntegrationTest(): bool
-    {
-        return isset($GLOBALS['argv']) && in_array('--group=integration', $GLOBALS['argv'], true);
-    }
-
-    /**
      * Retrieves a router from a file
      *
      * @param  string  $filename  The router filename to be included

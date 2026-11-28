@@ -19,9 +19,10 @@ $router->get('(?P<ID>[\d]+)', function () {
     return 'Only requires my-plugin';
 });
 
-$router->post('(?P<ID>[\d]+)', function () {
-    return 'Requires both my-plugin and buddypress';
-})
+$router
+    ->post('(?P<ID>[\d]+)', function () {
+        return 'Requires both my-plugin and buddypress';
+    })
     ->depends(['buddypress']);
 
 return $router;

@@ -1,6 +1,6 @@
 <?php
 
-use Yoast\WPTestUtils\BrainMonkey\TestCase;
+use Attributes\Wp\FastEndpoints\Depends\Tests\TestCase;
 
 $composer = __DIR__.'/../vendor/autoload.php';
 require_once $composer;

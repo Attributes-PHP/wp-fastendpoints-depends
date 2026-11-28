@@ -15,7 +15,7 @@ use Attributes\Wp\FastEndpoints\Depends\DependenciesGenerator;
 use Attributes\Wp\FastEndpoints\Depends\DependsAutoloader;
 
 if (! defined('ABSPATH')) {
-    exit;
+    exit();
 }
 
 $composer = __DIR__.'/vendor/autoload.php';
@@ -33,6 +33,8 @@ require_once $composer;
 $autoloader = $autoloader ?? new DependsAutoloader;
 $autoloader->register();
 
-$isToUpdateOnPluginActivation = defined('FASTENDPOINTS_DEPENDS_REFRESH_ON_PLUGIN_ACTIVATION') ? \FASTENDPOINTS_DEPENDS_REFRESH_ON_PLUGIN_ACTIVATION : true;
+$isToUpdateOnPluginActivation = defined('FASTENDPOINTS_DEPENDS_REFRESH_ON_PLUGIN_ACTIVATION')
+    ? \FASTENDPOINTS_DEPENDS_REFRESH_ON_PLUGIN_ACTIVATION
+    : true;
 $dependencies = $generator ?? new DependenciesGenerator(null, $isToUpdateOnPluginActivation);
 $dependencies->register();

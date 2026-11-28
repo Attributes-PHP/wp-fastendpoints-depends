@@ -5,7 +5,7 @@ namespace Attributes\Wp\FastEndpoints\Depends;
 use WP_CLI;
 
 if (! defined('ABSPATH')) {
-    exit;
+    exit();
 }
 
 /**
