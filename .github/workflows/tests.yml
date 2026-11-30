@@ -43,3 +43,26 @@ jobs:
 
     - name: Run test suite
       run: composer run-script test
+
+  mutation:
+
+    runs-on: ubuntu-latest
+
+    name: Mutation testing (min 90%)
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.5'
+        tools: composer:v2
+        coverage: pcov
+
+    - name: Install PHP dependencies
+      run: composer update --prefer-stable --no-interaction --no-progress --ansi
+
+    - name: Run mutation tests
+      run: composer run-script test:mutate
